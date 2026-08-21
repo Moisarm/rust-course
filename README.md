@@ -1,6 +1,6 @@
 # Curso de Rust
 
-Repositorio con el código, ejemplos y ejercicios del **Curso de Rust de Código Facilito**.
+Repositorio con el código, ejemplos y ejercicios del [Curso Profesional de Rust de Código Facilito](https://codigofacilito.com/cursos/rust-profesional/).
 
 El contenido está organizado en bloques y secciones siguiendo la estructura del curso. Cada sección contiene ejemplos prácticos para reforzar los conceptos vistos durante las clases.
 
@@ -127,6 +127,7 @@ Los mensajes del compilador de Rust suelen incluir información y sugerencias ú
 
 ## Recursos
 
+* [Curso Profesional de Rust - Código Facilito](https://codigofacilito.com/cursos/rust-profesional/)
 * [Sitio oficial de Rust](https://www.rust-lang.org/)
 * [The Rust Programming Language](https://doc.rust-lang.org/book/)
 * [Documentación estándar de Rust](https://doc.rust-lang.org/std/)
@@ -143,6 +144,6 @@ GitHub: [@MaeMazcort](https://github.com/MaeMazcort)
 
 ## Código Facilito
 
-Este repositorio contiene el material desarrollado para el **Curso de Rust de Código Facilito**.
+Este repositorio contiene el material desarrollado para el [Curso Profesional de Rust de Código Facilito](https://codigofacilito.com/cursos/rust-profesional/).
 
 El código está pensado como material de apoyo para acompañar las clases y facilitar la práctica de los conceptos vistos durante el curso.
