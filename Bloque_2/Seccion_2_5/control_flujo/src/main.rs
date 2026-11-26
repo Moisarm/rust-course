@@ -1,4 +1,4 @@
-/*
+                /*
 Sección 2.5 - Control de flujo
 
 Descripción:
@@ -59,8 +59,43 @@ fn main() {
 
     println!("Rango del 1 al 3:");
 
+    //el 1...=3, el ...= crea un rango inclusivo, es decir, incluye el valor final
     for numero in 1..=3 {
         println!("Número del rango: {numero}");
+    }
+
+    let puntos: u8 = 50;
+    if puntos <=30{
+        println!("Nivel: bajo");
+    }else if puntos <=70{
+        println!("Nivel: medio");
+    }else{
+        println!("Nivel: alto");
+    }
+
+    let mut contador: u8 = 0;
+
+    let resultado_loop:u8 = loop {
+        contador +=1;
+        
+        if contador ==4{
+           break contador *2;
+        }
+    };
+
+    println!("Resultado Loop: {resultado_loop}");
+
+    let mut cuenta = 5;
+
+    while cuenta !=0 {
+        println!("Cuenta regresiva: {cuenta}");
+        cuenta -=1
+    }
+
+    let nombres = ["Moises", "Lore", "Susy"];
+
+    for nombre in nombres{
+        println!("{nombre}");
     }
 }
 
