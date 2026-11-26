@@ -58,6 +58,28 @@ fn main() {
     };
 
     println!("Resultado: {mensaje}");
+
+    let base = 10;
+    let altura = 5;
+
+    let area = base * altura;
+
+    let es_mayor = area >= 50;
+
+    let condicion = area <= 0;
+
+    let new_mensaje = {
+        if es_mayor{
+            "el area es igual o mayor a 50"
+        }else if condicion{
+            "el area es menor a cero"
+        }else{
+            "Dato invalido"
+        }
+    };
+
+    println!("Resultado del Area: {area}");
+    println!("Mensaje: {new_mensaje}");
 }
 
 /*
