@@ -41,8 +41,25 @@ fn evaluar_aprobacion(promedio: f64) -> &'static str {
     }
 }
 
+fn calcular_doble(numero:i32)->i32{
+    numero * 2
+}
+
+fn calcular_promedio(valor:f64, valor2:f64, valor3:f64) -> f64{
+    (valor + valor2 + valor3)/3.0
+}
+
+fn obtener_estado(estado:f64) -> &'static str{
+    if estado <= 25.0{
+        "Necesita mejorar"
+    } else if estado <= 70.0 {
+        "Regular"
+    } else{
+        "Excelente"
+    }
+}
 fn main() {
-    saludar("Ana");
+    saludar("Lore");
 
     let area = calcular_area_rectangulo(8, 5);
     println!("Área del rectángulo: {area}");
@@ -52,6 +69,16 @@ fn main() {
 
     let resultado = evaluar_aprobacion(86.5);
     println!("Resultado del estudiante: {resultado}");
+
+    let numero = 132;
+    let doble = calcular_doble(numero);
+    println!("El doble de {numero} es {doble}");
+
+    let promedio = calcular_promedio(50.0, 55.5, 80.3);
+    println!("El promedio es {promedio}");
+
+    let estado = obtener_estado(50.5);
+    println!("El estado es {estado}");
 }
 
 /*
