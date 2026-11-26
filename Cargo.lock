@@ -7,6 +7,10 @@ name = "control_flujo"
 version = "0.1.0"
 
 [[package]]
+name = "ejemplo_practico"
+version = "0.1.0"
+
+[[package]]
 name = "estructura_proyecto"
 version = "0.1.0"
 

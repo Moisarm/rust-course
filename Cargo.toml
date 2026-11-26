@@ -1,8 +1,12 @@
 [workspace]
 resolver = "3"
 members = [
-"Bloque_1/Seccion_1_4/primer_proyecto_cargo"
-, "Bloque_1/Seccion_1_5/estructura_proyecto", "Bloque_1/Seccion_1_6/hello_world",
-"Bloque_2/Seccion_2_1/variables_mutabilidad", "Bloque_2/Seccion_2_2/tipos_datos",
+"Bloque_1/Seccion_1_4/primer_proyecto_cargo", 
+"Bloque_1/Seccion_1_5/estructura_proyecto", 
+"Bloque_1/Seccion_1_6/hello_world",
+"Bloque_2/Seccion_2_1/variables_mutabilidad", 
+"Bloque_2/Seccion_2_2/tipos_datos",
 "Bloque_2/Seccion_2_3/expresiones_operadores", 
-"Bloque_2/Seccion_2_4/funciones", "Bloque_2/Seccion_2_5/control_flujo"]
+"Bloque_2/Seccion_2_4/funciones",
+"Bloque_2/Seccion_2_5/control_flujo",
+"Bloque_2/Seccion_2_6/ejemplo_practico"]

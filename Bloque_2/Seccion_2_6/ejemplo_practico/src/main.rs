@@ -17,6 +17,7 @@ cargo run -p ejemplo_practico
 */
 
 const CALIFICACION_MINIMA: f64 = 70.0;
+const CALIFICACION_EXCELENTE:f64 = 90.0;
 
 fn calcular_promedio(calificaciones: [f64; 5]) -> f64 {
     let mut suma = 0.0;
@@ -36,9 +37,18 @@ fn obtener_estado(promedio: f64) -> &'static str {
     }
 }
 
+fn contar_aprobadas(notas:[f64;5]) -> u8{
+    let mut total:u8 = 0;
+    for nota in notas {
+        if nota >=70.0 {
+            total +=1
+        }
+    }
+    return total;
+}
 fn main() {
-    let nombre = "Luis";
-    let calificaciones: [f64; 5] = [85.0, 92.5, 76.0, 68.5, 90.0];
+    let nombre = "Lore";
+    let calificaciones: [f64; 5] = [95.0, 82.7, 72.0, 78.5, 98.0];
 
     let promedio = calcular_promedio(calificaciones);
     let estado = obtener_estado(promedio);
@@ -48,7 +58,7 @@ fn main() {
     println!("Promedio: {promedio}");
     println!("Estado: {estado}");
 
-    let mensaje = if promedio >= 90.0 {
+    let mensaje = if promedio >= CALIFICACION_EXCELENTE{
         "Desempeño sobresaliente"
     } else if promedio >= 80.0 {
         "Buen desempeño"
@@ -59,6 +69,9 @@ fn main() {
     };
 
     println!("Comentario: {mensaje}");
+
+    let aprobadas = contar_aprobadas(calificaciones);
+    println!("Numero de calificaciones aprobadas: {aprobadas}");
 }
 
 /*
