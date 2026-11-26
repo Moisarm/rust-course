@@ -68,6 +68,7 @@ fn main() {
 
     let condicion = area <= 0;
 
+    //no se coloca ; a ningun if para que así se asigne como resultado a new_mensaje
     let new_mensaje = {
         if es_mayor{
             "el area es igual o mayor a 50"
