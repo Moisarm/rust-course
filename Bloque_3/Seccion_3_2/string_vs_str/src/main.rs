@@ -18,6 +18,8 @@ Ejecuta este paquete desde la raíz CursoRust con:
 cargo run -p string_vs_str
 */
 
+
+//Nota: los &str no se pueden modificar, los Strings sí
 fn imprimir_saludo(nombre: &str) {
     println!("Hola, {nombre}");
 }
@@ -28,10 +30,12 @@ fn contar_bytes_y_caracteres(texto: &str) {
     println!("Caracteres Unicode: {}", texto.chars().count());
 }
 
+
 fn main() {
     let lenguaje: &str = "Rust";
     imprimir_saludo(lenguaje);
 
+    //Se crea un string el cual sí se puede modificar
     let mut mensaje = String::from("Aprender");
     mensaje.push(' ');
     mensaje.push_str("Rust");
@@ -42,11 +46,21 @@ fn main() {
     let palabra = "México";
     contar_bytes_y_caracteres(palabra);
 
+    //chars es iterador de chars unicode take toma la cantidad de chars que indiques y collect construye un string nuevo con esos caracteres
     let primeras_letras: String = palabra.chars().take(3).collect();
     println!("Primeras tres letras: {primeras_letras}");
 
     let mensaje_como_str: &str = &mensaje;
     imprimir_saludo(mensaje_como_str);
+
+    let lenguaje: &str = "Typescript";
+
+    let mut mensaje = String::new();
+    mensaje.push_str("Mensaje random");
+    mensaje.push(' ');
+    mensaje.push_str(lenguaje);
+
+    println!("Mensaje creado: {mensaje}")
 }
 
 /*
