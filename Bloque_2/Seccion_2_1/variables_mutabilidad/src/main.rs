@@ -17,6 +17,7 @@ cargo run -p variables_mutabilidad
 */
 
 const PUNTAJE_MAXIMO: u32 = 100;
+const LIMITE_INTENTOS: u8 = 3;
 
 fn main() {
     let nombre = "Maeva";
@@ -39,6 +40,19 @@ fn main() {
     }
 
     println!("Nombre fuera del bloque interno: {nombre}");
+
+    let mut intentos_restantes = LIMITE_INTENTOS;
+
+    println!("intentos antes: {intentos_restantes}");
+
+    intentos_restantes = intentos_restantes - 1;
+    println!("intentos: {intentos_restantes}");
+
+    let mensaje = "idk what to say";
+
+    let mensaje = mensaje.len();
+
+    println!("Length del mensaje {mensaje}");
 }
 
 /*

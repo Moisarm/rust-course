@@ -30,11 +30,11 @@ fn main() {
     let porcentaje: f32 = 87.5;
 
     let curso_activo: bool = true;
-    let inicial: char = 'R';
+    let inicial: char = 'R'; //con comillas simples es un char, con comillas dobles es string
     let letra_especial: char = 'ñ';
 
     let estudiante: (&str, u8, f64) = ("Ana", 20, 9.4);
-    let (nombre, edad_estudiante, promedio_estudiante) = estudiante;
+    let (nombre, edad_estudiante, promedio_estudiante) = estudiante; //Esto es destructuración, tomas una estructura compuesta y la separas en partes individuales
 
     let calificaciones: [u8; 4] = [95, 88, 76, 100];
     let primera_calificacion = calificaciones[0];
@@ -48,12 +48,34 @@ fn main() {
     println!("Inicial del lenguaje: {inicial}");
     println!("Letra especial: {letra_especial}");
 
-    println!(
-        "Estudiante: {nombre}, edad: {edad_estudiante}, promedio: {promedio_estudiante}"
-    );
+    println!("Estudiante: {nombre}, edad: {edad_estudiante}, promedio: {promedio_estudiante}");
 
     println!("Primera calificación: {primera_calificacion}");
-    println!("Total de calificaciones registradas: {}", calificaciones.len());
+    println!(
+        "Total de calificaciones registradas: {}",
+        calificaciones.len()
+    );
+
+    let temperatura: i16 = -15;
+    println!("Temperatura: {temperatura}");
+
+    let precio: f64 = 99.99;
+    println!("precio: {precio}");
+
+    let is_registered = false;
+    println!("Está registrado?: {is_registered}");
+
+    let producto: (&str, u16, bool) = ("Laptop", 500, false);
+    //println!("producto: {producto}");
+
+    let (nombre, precio, disponibilidad) = producto;
+    println!("nombre: {nombre}, precio {precio}, disponible: {disponibilidad}");
+
+    let numeros: [u8; 5] = [1, 2, 3, 4, 5];
+
+    let primero = numeros[0];
+    let ultimo = numeros[4];
+    println!("primero: {primero}, ultimo:{ultimo}");
 }
 
 /*
