@@ -17,6 +17,36 @@ cargo run -p estilo_idiomatico
 
 const CALIFICACION_MINIMA: u32 = 70;
 
+const PUNTAJE_MINIMO: u32 = 50;
+
+
+
+fn es_puntaje_valido(puntaje:u32) -> bool{
+    if puntaje>= PUNTAJE_MINIMO {return true;}
+
+    return false
+}
+
+fn contar_validos(puntajes:&[u32]) -> u32{
+    let mut contador_puntajes_validos:u32 = 0;
+    for puntaje in puntajes{
+        if es_puntaje_valido(*puntaje){
+            contador_puntajes_validos +=1
+        }
+    }
+    contador_puntajes_validos
+}
+
+fn reporte_puntajes(puntajes:&[u32]){
+    let validos:usize;
+    let invalidos;
+
+    validos = contar_validos(puntajes) as usize;
+    invalidos = puntajes.len() - validos;
+    println!("Puntajes validos: {}", validos);
+    println!("Puntajes invalidos: {}", invalidos);
+}
+
 fn es_aprobatoria(calificacion: u32) -> bool {
     calificacion >= CALIFICACION_MINIMA
 }
@@ -44,9 +74,14 @@ fn imprimir_reporte(nombre_estudiante: &str, calificaciones: &[u32]) {
 fn main() {
     let nombre_estudiante = "Sofía";
     let calificaciones = [90, 65, 78, 100, 58];
-
     imprimir_reporte(nombre_estudiante, &calificaciones);
+
+    let puntajes = [40,50,60,42,72];
+    reporte_puntajes(&puntajes);
+
 }
+
+
 
 /*
 Ejercicio autónomo:
