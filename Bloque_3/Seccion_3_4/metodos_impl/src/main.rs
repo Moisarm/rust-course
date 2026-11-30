@@ -23,6 +23,45 @@ struct Cuenta {
     saldo: f64,
 }
 
+struct Curso{
+    nombre:String,
+    estudiantes_inscritos:u32,
+    cupo_maximo:u32
+}
+impl Curso {
+    fn new(nombre:String, cupo_maximo:u32) -> Self{
+        Self{
+            nombre,
+            estudiantes_inscritos:0,
+            cupo_maximo:cupo_maximo
+        }
+    }
+
+    fn hay_cupo(&self) -> bool{
+        if self.estudiantes_inscritos >= self.cupo_maximo{
+            return false
+        }
+
+        true
+    }
+
+    fn inscribir_estudiante(&mut self) {
+        let esta_habilitado = self.hay_cupo();
+
+        if !esta_habilitado{
+            println!("No es posible inscribir estudiantes en este curso, inscritos: {}, cupo maximo {}", self.estudiantes_inscritos, self.cupo_maximo);
+            return
+        }
+
+        self.estudiantes_inscritos += 1
+    }
+
+    fn close(self) -> String{
+        format!("Curso '{}' cerrado", self.nombre)
+    }
+
+}
+
 impl Cuenta {
     fn nueva(titular: &str, saldo_inicial: f64) -> Self {
         Self {
@@ -39,6 +78,7 @@ impl Cuenta {
         self.saldo += cantidad;
     }
 
+    //Acá al pasarle el self le das el ownership de esa variable por lo cual la variable curso deja de existir
     fn cerrar(self) -> String {
         format!("Cuenta de {} cerrada con ${:.2}", self.titular, self.saldo)
     }
@@ -54,7 +94,31 @@ fn main() {
 
     let mensaje_cierre = cuenta.cerrar();
     println!("{mensaje_cierre}");
+
+    let mut curso:Curso = Curso::new(String::from("Rust Course"), 10);
+
+    println!("Curso: {}, Inscritos: {}", curso.nombre, curso.estudiantes_inscritos );
+
+    curso.inscribir_estudiante();
+    curso.inscribir_estudiante();
+    curso.inscribir_estudiante();
+    curso.inscribir_estudiante();
+    curso.inscribir_estudiante();
+    curso.inscribir_estudiante();
+    curso.inscribir_estudiante();
+    curso.inscribir_estudiante();
+    curso.inscribir_estudiante();
+    curso.inscribir_estudiante();
+    curso.inscribir_estudiante();
+
+    println!("Curso: {}, Inscritos: {}", curso.nombre, curso.estudiantes_inscritos );
+    println!("{}", curso.close());
+    
 }
+
+
+
+
 
 /*
 Ejercicio autónomo:
