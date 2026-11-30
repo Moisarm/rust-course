@@ -32,6 +32,18 @@ fn imprimir_info_heap(texto: &String) {
     println!("Capacidad actual: {}", texto.capacity());
 }
 
+fn imprimir_enteros(numero:u32, array: [u32;4]){
+    println!("Número recibido: {numero}");
+    println!("Arreglo recibido: {array:?}");
+}
+
+fn info_string(frase:&String){
+    println!("texto: {frase}");
+    println!("capacidad: {}", frase.capacity());
+    println!("longitud: {}", frase.len());
+
+}
+
 fn main() {
     let numero = 42;
     let arreglo = [10, 20, 30];
@@ -46,6 +58,18 @@ fn main() {
     println!("Número después de la función: {numero}");
     println!("Arreglo después de la función: {arreglo:?}");
     println!("Mensaje después de la función: {mensaje}");
+
+    let numero_entero:u32 = 100;
+    let int_array: [u32; 4] = [100,25,50,75];
+
+    imprimir_enteros(numero_entero, int_array);
+
+    let mut frase:String = String::from(" Frase bien corta, ");
+
+    frase.push_str("ahora es más larga");
+
+    info_string(&frase);
+
 }
 
 /*
