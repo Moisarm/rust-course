@@ -49,6 +49,31 @@ fn main() {
     for (estudiante, puntaje) in &puntajes {
         println!("{estudiante}: {puntaje}");
     }
+
+    let mut compras:Vec<String> = Vec::new();
+
+    compras.push(String::from("laptop"));
+    compras.push(String::from("mouse"));
+    compras.push(String::from("stereo"));
+    compras.push(String::from("monitor"));
+
+    //si no se recorre con la referencia para que así no se pierda el contenido de la variable compras
+    for producto in &compras{
+        println!("producto: {producto}");
+    }
+
+    let mut inventario:HashMap<String, u32> = HashMap::new();
+
+    inventario.insert(String::from("monitor"), 20);
+    inventario.insert(String::from("mouse"), 50);
+    inventario.insert(String::from("peras"), 200);
+
+    let producto: String = String::from("peras");
+
+    match inventario.get(&producto)  {
+        Some(cantidad) => println!("inventario: {producto}, cantidad: {cantidad}"),
+        None => println!("No se encontró el producto: {producto}"),
+    }
 }
 
 /*
