@@ -38,6 +38,22 @@ fn crear_fragmento<'a>(texto: &'a str) -> Fragmento<'a> {
     }
 }
 
+struct Nota<'a>{
+    contenido: &'a str
+}
+
+fn crear_nota<'a>(contenido:&'a str) -> Nota<'a>{
+    Nota { contenido }
+}
+
+fn elegir_mensaje<'a>(mensaje:&'a str, segundo_mensaje:&'a str) -> &'a str{
+    if mensaje.len() <= segundo_mensaje.len(){
+        mensaje
+    }else {
+        segundo_mensaje
+    }
+}
+
 fn main() {
     let descripcion = String::from("Rust evita referencias inválidas. También ayuda a diseñar APIs seguras.");
     let alternativa = "Ownership";
@@ -47,7 +63,16 @@ fn main() {
 
     let fragmento = crear_fragmento(descripcion.as_str());
     println!("Primer fragmento: {}", fragmento.texto);
+
+    let contenido_nota = String::from("Esta nota de la comunidad no tiene sentido");
+
+    let menor = elegir_mensaje(contenido_nota.as_str(), alternativa);
+    println!("Texto más corto: {menor}");
+
+    let nota=crear_nota(contenido_nota.as_str());
+    println!("Nota: {}", nota.contenido);
 }
+
 
 /*
 Ejercicio autónomo:
