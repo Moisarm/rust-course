@@ -52,6 +52,16 @@ fn main() {
 
     let inicio = &frase[..4];
     println!("Slice inicial de la frase: {inicio}");
+
+    let frase:String = String::from("Frase muy coherente");
+    primera_palabra(&frase);
+
+    let int_array:[i32;6] = [1,2,3,4,5,6];
+
+    let centrales: &[i32] =&int_array[2..5];
+    println!("centrales: {centrales:?}");
+
+    println!("Suma: {}",sumar_slice(&centrales));
 }
 
 /*
