@@ -17,6 +17,7 @@ Ejecuta este paquete desde la raíz CursoRust con:
 cargo run -p ejemplo_practico_memoria
 */
 
+#[derive(Debug)]
 struct Producto {
     nombre: String,
     precio: f64,
@@ -55,6 +56,23 @@ fn agregar_etiqueta(producto: &mut Producto, etiqueta: &str) {
     producto.etiquetas.push(String::from(etiqueta));
 }
 
+
+fn aplicar_descuento(producto: &mut Producto, porcentaje: f64){
+    
+    let precio_actual = producto.precio;
+    let descuento = precio_actual*(porcentaje/100.00);
+
+    producto.precio = precio_actual - descuento;
+}
+
+fn productos_caros(productos:&[Producto], precio_minimo:f64){
+    for producto in productos{
+        if producto.precio >= precio_minimo{
+            println!("{producto:?}");
+        }
+    }
+}
+
 fn main() {
     let mut productos = vec![
         Producto {
@@ -67,6 +85,11 @@ fn main() {
             precio: 4200.0,
             etiquetas: vec![String::from("pantalla")],
         },
+        Producto{
+            nombre:String::from("Mouse"),
+            precio:700.50,
+            etiquetas:vec![String::from("periférico")]
+        }
     ];
 
     imprimir_catalogo(&productos);
@@ -83,7 +106,26 @@ fn main() {
         }
         None => println!("Producto no encontrado"),
     }
+
+   match buscar_producto(&productos, "mouse") {
+       Some(producto) => {
+           println!("Producto encontrado: {}", producto.nombre);
+           println!("Etiquetas: {:?}", producto.etiquetas);
+        }
+        None => println!("Producto no encontrado"),
+    }
+    let  producto = &mut productos[2];
+    println!("Producto encontrado: {}", producto.nombre);
+    println!("Etiquetas: {:?}", producto.etiquetas);
+    println!("Precio antes del descuento: {}", producto.precio);
+    aplicar_descuento(producto, 20.00);
+
+    println!("Precio despues del descuento: {}", producto.precio);
+
+    productos_caros(&productos, 1000.0);
 }
+
+
 
 /*
 Ejercicio autónomo:
