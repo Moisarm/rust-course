@@ -25,6 +25,10 @@ struct Par<T> {
     izquierdo: T,
     derecho: T,
 }
+#[derive(Debug)]
+struct Caja<T>{
+    contenido:T
+}
 
 fn identidad<T>(valor: T) -> T {
     valor
@@ -34,6 +38,9 @@ fn crear_par<T>(izquierdo: T, derecho: T) -> Par<T> {
     Par { izquierdo, derecho }
 }
 
+fn envolver_en_vector<T>(value:T)->Vec<T>{
+    vec![value]
+}
 fn main() {
     let numero = identidad(42);
     let texto = identidad(String::from("Rust genérico"));
@@ -46,7 +53,19 @@ fn main() {
 
     println!("Par numérico: {par_numerico:?}");
     println!("Par de texto: {par_texto:?}");
+
+    let caja_int_32 = Caja{contenido:120};
+    let caja_string:Caja<String> = Caja{contenido:String::from("Texto generico")};
+    println!("Caja int 32: {caja_int_32:?}");
+    println!("Caja String: {caja_string:?}");
+
+    let envuelto= envolver_en_vector(caja_string);
+
+    println!("Envuelto en vector: {envuelto:?}");
 }
+
+
+
 
 /*
 Ejercicio autónomo:
