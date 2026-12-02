@@ -29,6 +29,10 @@ fn usar_recurso(recurso: Recurso) {
     println!("Usando recurso: {}", recurso.nombre);
 }
 
+fn usar_documento(documento:Documento){
+    println!("Se usó el documento:{}", documento.titulo);
+}
+
 fn main() {
     let externo = Recurso {
         nombre: String::from("archivo_configuracion"),
@@ -52,7 +56,29 @@ fn main() {
 
     let owner_final = nuevo_owner;
     println!("Owner final: {}", owner_final.nombre);
+
+    {
+        let documento:Documento = Documento { titulo: String::from("Compu HDP")};
+        println!("Documento creado {}", &documento.titulo);
+    }
+
+    let documento = Documento{titulo:String::from("Externo")};
+
+    println!("Documento: {}", documento.titulo);
+    usar_documento(documento);
+    
 }
+
+struct Documento{
+    titulo:String
+}
+
+impl Drop for Documento {
+    fn drop(&mut self) {
+        println!("Se ha liberado el Documento {}", self.titulo);
+    }
+}
+
 
 /*
 Ejercicio autónomo:
