@@ -57,6 +57,23 @@ fn main() {
     println!("Punto B: {punto_b:?}");
 
     imprimir_texto(texto_clonado);
+
+    let original:i32 = 200;
+    let copia = original;
+
+    println!("Numero original: {original}");
+    println!("Copia: {copia}");
+
+    let dueño_original:String = String::from("Texto Original");
+    let texto_copia = dueño_original;
+
+    println!("Este string se movió de variables: {texto_copia}");
+
+    let texto_original = String::from("idk");
+    let texto_clon = texto_original.clone();
+
+    println!("Texto Original: {texto_original}");
+    println!("Texto clon: {texto_clon}");
 }
 
 /*
