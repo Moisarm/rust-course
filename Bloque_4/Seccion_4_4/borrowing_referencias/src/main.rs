@@ -30,6 +30,9 @@ fn imprimir_referencia(etiqueta: &str, texto: &String) {
     println!("{etiqueta}: {texto}");
 }
 
+fn agregar_text(texto: &mut String, complemento: &String){
+    texto.push_str(complemento);
+}
 fn main() {
     let mut mensaje = String::from("Aprender Rust");
 
@@ -48,7 +51,27 @@ fn main() {
     }
 
     println!("Mensaje final: {mensaje}");
+
+    let mut descripcion: String = String::from("Descripcion temporal");
+
+    {
+        let referencia_1:&String = &descripcion;
+        let referencia_2:&String = &descripcion;
+
+        println!("Referencia a descripcion: {referencia_1}");
+        println!("Segunda referencia a descripcion: {referencia_2}");
+
+    }
+    
+    let referencia_mutable: &mut String = &mut descripcion;
+    let complemento:String = String::from(" mutada");
+
+    agregar_text(referencia_mutable, &complemento);
+
+    println!("descripcion: {referencia_mutable}");
+
 }
+
 
 /*
 Ejercicio autónomo:
