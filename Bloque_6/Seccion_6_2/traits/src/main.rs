@@ -21,6 +21,8 @@ Ejecuta este paquete desde la raíz CursoRust con:
 cargo run -p traits
 */
 
+use std::{fmt::format, ops::Not};
+
 trait Describible {
     fn describir(&self) -> String;
 }
@@ -51,6 +53,36 @@ fn imprimir_descripcion(item: &impl Describible) {
     println!("{}", item.describir());
 }
 
+
+trait Notificable {
+    fn notificar(&self) -> String;
+}
+
+struct Email{
+    destinatario:String,
+    asunto:String
+}
+
+struct AlertaSistema{
+    nivel:String,
+    mensaje:String
+}
+    
+impl Notificable for Email  {
+    fn notificar(&self) -> String {
+        format!("{} te ha llegado un nuevo email de asunto: {}", self.destinatario, self.asunto)
+    }
+}
+
+impl Notificable for AlertaSistema {
+    fn notificar(&self) -> String {
+        format!("{} en el nivel {}",self.mensaje, self.nivel)
+    }
+}
+
+fn mostrar_notificacion(elemento:&impl Notificable){
+    println!("{}",elemento.notificar());
+}
 fn main() {
     let curso = Curso {
         nombre: String::from("Rust desde cero"),
@@ -64,7 +96,21 @@ fn main() {
 
     imprimir_descripcion(&curso);
     imprimir_descripcion(&mentor);
+
+    let alerta = AlertaSistema{
+        mensaje:String::from("Fuga descubierta"),
+        nivel:String::from("3")
+    };
+
+    let email = Email{
+        destinatario:String::from("Moises"),
+        asunto:String::from("No sé chamito")
+    };
+
+    mostrar_notificacion(&alerta);
+    mostrar_notificacion(&email);
 }
+
 
 /*
 Ejercicio autónomo:
